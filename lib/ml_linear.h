@@ -12,14 +12,20 @@
 
 //structer of Data
 typedef struct {
-	int *x;
-	int *y;
+	float *x;
+	float *y;
 	size_t length;
 }DataFrame;
-
-int Statics(DataFrame df); //calculate mean and sum of numbers
-int Fit(DataFrame df);// fit slope a & intercept b
+typedef struct{
+	float sum_x;
+	float sum_y;
+	float mean_x;
+	float mean_y;
+}stats;
+int Statics(DataFrame df,stats *num); //calculate mean and sum of numbers
+/*int Fit(DataFrame df);// fit slope a & intercept b
 int Predict(DataFrame df); //Calculate Ypred = aX + b , mean x are input Y output
 			   //predict new value
 
-int Evaluate(DataFrame df); //calculate MSE MAE SSE 
+int Evaluate(DataFrame df); //calculate MSE MAE SSE */
+#endif 
