@@ -1,5 +1,4 @@
 #include "../lib/ml_linear.h"
-
 double Predict(linearRe *model){
 	model -> Ypred = model -> slope *(model -> X)+model -> incp;
 	
@@ -12,8 +11,8 @@ void Evalute(DataFrame df,linearRe *model,stats *num){
 	num ->MAE = 0.0;
 	num ->SSE = 0.0;
 	for (size_t i =0 ; i< df.length;i++){
-		model -> X = df.x[i];
-		error = df.y[i]-Predict(model);
+		double pre = model -> slope * df.x[i] +model -> incp;
+		error = df.y[i]-pre;
 		num->SSE += error * error;
 		if (error< 0 )
 			num->MAE += -(error);
