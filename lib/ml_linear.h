@@ -20,6 +20,7 @@ typedef struct{
 	double sum_x, sum_y,sum_sqr,sum_mult;
 	float mean_x;
 	float mean_y;
+	double MSE,MAE,SSE;
 }stats;
 typedef struct{
 	double slope,incp;
@@ -30,5 +31,5 @@ void Fit(DataFrame df,stats *num,linearRe *model);// fit slope a & intercept b
 double Predict(linearRe *model); //Calculate Ypred = aX + b , mean x are input Y output
 			   //predict new value
 
-double Evaluate(LinearRe *model); //calculate MSE MAE SSE */
+double Evaluate(stats num,DataFrame df); //calculate MSE MAE SSE
 #endif 
