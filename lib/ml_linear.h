@@ -22,8 +22,8 @@ typedef struct{
 	float mean_x;
 	float mean_y;
 }stats;
-int Statics(DataFrame df,stats *num); //calculate mean and sum of numbers
-/*int Fit(DataFrame df);// fit slope a & intercept b
+int Statics(DataFrame df,stats *num);//calculate mean and sum of numbers
+int Fit(DataFrame df,stats *num);// fit slope a & intercept b
 int Predict(DataFrame df); //Calculate Ypred = aX + b , mean x are input Y output
 			   //predict new value
 
