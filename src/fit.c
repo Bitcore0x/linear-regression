@@ -18,10 +18,9 @@ int Statics(DataFrame df,stats*num){
 	return 0;
 }
 
-int Fit(DataFrame df,stats *num,linearRe *model){
+void Fit(DataFrame df,stats *num,linearRe *model){
 	//based on a = (n sigma(xy))-sigma(x)*sigma(y)/(n*sigma(x power 2) - (sigma(x))power 2
 	model -> slope = (df.length*(num -> sum_muti))-((num -> sum_x)*(num -> sum_y))/df.length*(num -> sum_sqr) - ((num -> sum_x)*(num -> sum_x));
 	// b = Y bar - a X bar Y and X bar are mean() 
-	model -> incp = (num -> mean_y)/df.length - (model -> slope *((num -> mean_y)/(df.length))
-	return 0;
+	model -> incp = (num -> mean_y)- (model -> slope *(num -> mean_y);
 }
