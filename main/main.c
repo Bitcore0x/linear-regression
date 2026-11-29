@@ -1,17 +1,19 @@
 #include "../lib/ml_linear.h"
 #include <stdio.h>
-#define size 3
-void main(){
-	float x[size] ={8,9,0};//feature input
-	float y[size] ={8,8,2};//label ouput
-
+#define size 6
+int main(void){
+	double X[] = {0, 50, 100, 150, 200, 250};
+	double Y[] = {1001, 871, 747, 620, 490, 366};
 	DataFrame df = {
-	.x= x;
-	.y= y;
-	.length = size;
-	}
+		.x= X,
+		.y= Y,
+		.length = size
+	};
 	stats num;
-	if(stats(df,&num) == -1)printf("ERROR Tey again,with same label & faetures");
-
-
+	linearRe model;
+	if(Statics(df,&num) == -1)printf("ERROR Tey again,with same label & faetures");
+	Fit(df,&num,&model);
+	model.X = 300;
+	printf("%.2lf ",Predict(&model));
+	
 }
