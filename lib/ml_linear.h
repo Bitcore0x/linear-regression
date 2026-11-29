@@ -31,5 +31,5 @@ void Fit(DataFrame df,stats *num,linearRe *model);// fit slope a & intercept b
 double Predict(linearRe *model); //Calculate Ypred = aX + b , mean x are input Y output
 			   //predict new value
 
-double Evaluate(stats num,DataFrame df); //calculate MSE MAE SSE
+void Evalute(DataFrame df,linearRe *model,stats *num); //calculate MSE MAE SSE
 #endif 

@@ -8,7 +8,7 @@ debug= -g0
 
 all:$(TARGET)
 $(TARGET):$(IMP)
-	$(CC) $(IMP) $(CFLAGS) -o $(TARGET)
+	$(CC) $(IMP) $(CFLAGS) -o $(TARGET) -lm
 clean:
 	rm -f $(TARGET)
 run:

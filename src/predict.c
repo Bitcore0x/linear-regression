@@ -6,20 +6,21 @@ double Predict(linearRe *model){
 	return model-> Ypred;
 }
 
-void Evalute(stats num,linearRe *model,DataFrame df){
+void Evalute(DataFrame df,linearRe *model,stats *num){
 	//errror Calculaed
-	double error = 0.0;
-	num.MAE = 0.0;
-	num.SSE = 0.0;
+	double error ;
+	num ->MAE = 0.0;
+	num ->SSE = 0.0;
 	for (size_t i =0 ; i< df.length;i++){
-		model -> X = *(df.x+i);
-		error = Predict(model) - *(df.y+i);
-		num.SSE += error * error;
+		model -> X = df.x[i];
+		error = df.y[i]-Predict(model);
+		num->SSE += error * error;
 		if (error< 0 )
-			num.MAE += -(error);
+			num->MAE += -(error);
 		else
-			num.MAE += error;
+			num->MAE += error;
 	}
-	num.MSE = (num.SSE)/df.length; 
+	num -> MAE /= df.length;
+	num->MSE = (num->SSE)/df.length; 
 }
 

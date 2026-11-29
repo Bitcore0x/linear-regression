@@ -2,8 +2,8 @@
 #include <stdio.h>
 #define size 6
 int main(void){
-	double X[] = {0, 50, 100, 150, 200, 250};
-	double Y[] = {1001, 871, 747, 620, 490, 366};
+	double X[] = {1, 2, 3, 4, 5, 6};
+	double Y[] = {8, 11, 13, 16, 18, 22};
 	DataFrame df = {
 		.x= X,
 		.y= Y,
@@ -13,7 +13,7 @@ int main(void){
 	linearRe model;
 	if(Statics(df,&num) == -1)printf("ERROR Tey again,with same label & faetures");
 	Fit(df,&num,&model);
-	model.X = 300;
-	printf("%.2lf ",Predict(&model));
+	Evalute(df,&model,&num);
+	printf("%.2lf ",num.SSE);
 	
 }
