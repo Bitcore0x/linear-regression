@@ -4,7 +4,6 @@ IMP=src/fit.c src/predict.c main/main.c
 
 CC = gcc
 CFLAGS = -Wextra -Wall -Werror
-debug= -g0
 
 all:$(TARGET)
 $(TARGET):$(IMP)
