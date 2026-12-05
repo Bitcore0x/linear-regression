@@ -9,7 +9,6 @@
 #ifndef LIB_ML_LINEAR
 #define LIB_ML_LINEAR
 #include <stddef.h>
-
 //structer of Data
 typedef struct {
 	double *x;
@@ -26,10 +25,15 @@ typedef struct{
 	double slope,incp;
 	double Ypred,X;
 }linearRe;
-int Statics(DataFrame df,stats *num);//calculate mean and sum of numbers
-void Fit(DataFrame df,stats *num,linearRe *model);// fit slope a & intercept b
-double Predict(linearRe *model); //Calculate Ypred = aX + b , mean x are input Y output
+extern linearRe *model;
+extern stats *num;
+extern DataFrame df;
+// make dataframe
+void df_data(double *X,double *Y,size_t len);
+int Statics();//calculate mean and sum of numbers
+void Fit();// fit slope a & intercept b
+double Predict(double x); //Calculate Ypred = aX + b , mean x are input Y output
 			   //predict new value
 
-void Evalute(DataFrame df,linearRe *model,stats *num); //calculate MSE MAE SSE
+void Evalute(); //calculate MSE MAE SSE
 #endif 
