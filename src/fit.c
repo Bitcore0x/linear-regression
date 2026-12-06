@@ -1,7 +1,18 @@
 #include "../lib/ml_linear.h"
 //include my libary 
 //statics function to calucted frmula statics
-int Statics(DataFrame df,stats*num){
+//dataframe fill
+stats *num ;
+linearRe *model ;
+DataFrame df ;
+void df_data(double *X,double *Y,size_t len){
+	df =(DataFrame){	
+		.x = X,
+		.y= Y,
+		.length =len
+	};// strcut of df 
+}
+int Statics(){
 	if(df.x == NULL || df.y == NULL || df.length == 0|| num == NULL)return -1;
 	num -> sum_x =  0.0;
 	num -> sum_y = 0.0;
@@ -18,7 +29,8 @@ int Statics(DataFrame df,stats*num){
 	return 0;
 }
 
-void Fit(DataFrame df,stats *num,linearRe *model){
+void Fit(){
+	Statics(); 
 	//based on a = (n sigma(xy))-sigma(x)*sigma(y)/(n*sigma(x power 2) - (sigma(x))power 2
 	model->slope =
 		    ((df.length * num->sum_mult) -(num->sum_x * num->sum_y))
