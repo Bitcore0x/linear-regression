@@ -1,11 +1,13 @@
 #include "../lib/ml_linear.h"
-double Predict(linearRe *model){
+//file scope
+double Predict(double NI){//variable NI to calculated
+	model -> X = NI;
 	model -> Ypred = model -> slope *(model -> X)+model -> incp;
 	
 	return model-> Ypred;
 }
 
-void Evalute(DataFrame df,linearRe *model,stats *num){
+void Evalute(){
 	//errror Calculaed
 	double error ;
 	num ->MAE = 0.0;
