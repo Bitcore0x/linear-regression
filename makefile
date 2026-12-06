@@ -1,15 +1,19 @@
 TARGET= Ml
 
-IMP=src/fit.c src/predict.c main/main.c
+IMP=src/fit.c src/predict.c
+MAIN=main.c
 
+test=test/test.c
 CC = gcc
 CFLAGS = -Wextra -Wall -Werror
 
 all:$(TARGET)
 $(TARGET):$(IMP)
-	$(CC) $(IMP) $(CFLAGS) -o $(TARGET) -lm
+	$(CC) $(IMP) $(CFLAGS) $(MAIN) -o $(TARGET) -lm
 clean:
 	rm -f $(TARGET)
 run:
 	./$(TARGET)
-.PHONY: all clean 
+test:
+	$(CC) $(test) $(IMP) -o $(TARGET)
+.PHONY: all clean test
