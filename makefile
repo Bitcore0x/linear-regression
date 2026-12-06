@@ -3,7 +3,6 @@ TARGET= Ml
 IMP=src/fit.c src/predict.c
 MAIN=main/main.c
 
-test=test/test.c
 CC = gcc
 CFLAGS = -Wextra -Wall -Werror
 
@@ -14,6 +13,4 @@ clean:
 	rm -f $(TARGET)
 run:
 	./$(TARGET)
-test:
-	$(CC) $(test) $(IMP) -o $(TARGET)
 .PHONY: all clean test
