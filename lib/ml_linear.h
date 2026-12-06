@@ -8,7 +8,7 @@
 
 #ifndef LIB_ML_LINEAR
 #define LIB_ML_LINEAR
-#include <stddef.h>
+#include "stddef.h"
 //structer of Data
 typedef struct {
 	double *x;
@@ -17,8 +17,8 @@ typedef struct {
 }DataFrame;
 typedef struct{
 	double sum_x, sum_y,sum_sqr,sum_mult;
-	float mean_x;
-	float mean_y;
+	double mean_x;
+	double mean_y;
 	double MSE,MAE,SSE;
 }stats;
 typedef struct{
