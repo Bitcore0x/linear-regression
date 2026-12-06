@@ -1,7 +1,7 @@
 TARGET= Ml
 
 IMP=src/fit.c src/predict.c
-MAIN=main.c
+MAIN=main/main.c
 
 test=test/test.c
 CC = gcc
