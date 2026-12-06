@@ -2,8 +2,8 @@
 //include my libary 
 //statics function to calucted frmula statics
 //dataframe fill
-stats *num ;
-linearRe *model ;
+stats *num =NULL;
+linearRe *model =NULL;
 DataFrame df ;
 void df_data(double *X,double *Y,size_t len){
 	df =(DataFrame){	
@@ -30,7 +30,7 @@ int Statics(){
 }
 
 void Fit(){
-	Statics(); 
+	if (Statics() == -1 || model == NULL) return; 
 	//based on a = (n sigma(xy))-sigma(x)*sigma(y)/(n*sigma(x power 2) - (sigma(x))power 2
 	model->slope =
 		    ((df.length * num->sum_mult) -(num->sum_x * num->sum_y))
