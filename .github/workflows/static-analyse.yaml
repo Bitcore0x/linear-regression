@@ -1,0 +1,32 @@
+
+name: C Static Analysis
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Install Clang
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang
+
+      - name: GCC Static Analyzer
+        run: |
+          gcc -Wall -Wextra -fanalyzer \
+            -c src/fit.c src/predict.c
+
+      - name: Clang Static Analyzer
+        run: |
+          clang --analyze \
+            src/fit.c src/predict.c main/main.c
