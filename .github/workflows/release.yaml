@@ -1,0 +1,35 @@
+
+name: C Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Build C project
+        run: |
+          make clean
+          make
+
+      - name: Verify executable
+        run: |
+          test -f Ml
+          chmod +x Ml
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: Ml
+          fail_on_unmatched_files: true
