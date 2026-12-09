@@ -1,4 +1,5 @@
-name: C CI Pipeline
+
+name: C CI
 
 on:
   push:
@@ -12,17 +13,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install GCC
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y gcc
+      - name: Check GCC
+        run: gcc --version
 
-      - name: Compile C code
-        run: |
-          gcc -Wall -Wextra -Werror src/main.c -o program
+      - name: Check Make
+        run: make --version
 
-      - name: Run program
-        run: ./program
+      - name: Clean previous build
+        run: make clean
+
+      - name: Compile project
+        run: make
+
+
