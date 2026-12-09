@@ -1,0 +1,28 @@
+name: C CI Pipeline
+
+on:
+  push:
+    branches: [main]
+
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Install GCC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc
+
+      - name: Compile C code
+        run: |
+          gcc -Wall -Wextra -Werror src/main.c -o program
+
+      - name: Run program
+        run: ./program
